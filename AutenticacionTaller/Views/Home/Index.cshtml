@@ -1,0 +1,21 @@
+﻿@{
+    ViewData["Title"] = "Inicio";
+}
+
+<div class="text-center mt-4">
+    <h1 class="display-4">Bienvenido</h1>
+    <p>Sistema de Taller Automotriz - Módulo de Autenticación y Seguridad.</p>
+    @if (User.Identity != null && User.Identity.IsAuthenticated)
+    {
+        <a class="btn btn-primary" asp-controller="Account" asp-action="Profile">Mi Perfil</a>
+        @if (User.IsInRole("Administrador"))
+        {
+            <a class="btn btn-secondary ms-2" asp-controller="Admin" asp-action="Index">Panel de Administración</a>
+        }
+    }
+    else
+    {
+        <a class="btn btn-primary" asp-controller="Account" asp-action="Login">Iniciar sesión</a>
+        <a class="btn btn-secondary ms-2" asp-controller="Account" asp-action="Register">Registrarse</a>
+    }
+</div>

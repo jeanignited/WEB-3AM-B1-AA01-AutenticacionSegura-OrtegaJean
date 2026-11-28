@@ -1,0 +1,61 @@
+@model List<AutenticacionTaller.Models.UserAdminViewModel>
+@{
+    ViewData["Title"] = "Panel de Administración";
+}
+
+<h2>Panel de Administración de Usuarios</h2>
+<hr />
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Nombre completo</th>
+            <th>Correo</th>
+            <th>Rol</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var user in Model)
+        {
+            <tr>
+                <td>@user.NombreCompleto</td>
+                <td>@user.Email</td>
+                <td>@user.Rol</td>
+                <td>@(user.Activo ? "Activo" : "Deshabilitado")</td>
+                <td>
+                    <form asp-action="ChangeRole" method="post" class="d-inline-flex gap-2 me-2">
+                        <input type="hidden" name="userId" value="@user.Id" />
+                        <select name="newRole" class="form-select form-select-sm" style="width: auto;">
+                            <option value="Cliente" selected="@(user.Rol == "Cliente")">Cliente</option>
+                            <option value="Administrador" selected="@(user.Rol == "Administrador")">Administrador</option>
+                        </select>
+                        <button type="submit" class="btn btn-sm btn-primary">Guardar rol</button>
+                    </form>
+
+                    <form asp-action="ToggleActive" method="post" class="d-inline">
+                        <input type="hidden" name="userId" value="@user.Id" />
+                        @if (user.Activo)
+                        {
+                            <button type="submit" class="btn btn-sm btn-secondary">Deshabilitar</button>
+                        }
+                        else
+                        {
+                            <button type="submit" class="btn btn-sm btn-primary">Habilitar</button>
+                        }
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
